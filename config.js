@@ -7,7 +7,7 @@ window.APP_CONFIG = {
   TRANSLATE_ENDPOINT: '',
   TRANSLATE_API_KEY: '',
   // LiveKit: ضع رابط المشروع ونقطة إصدار التوكن الآمنة فقط. سر LiveKit لا يوضع في الواجهة أبدًا.
-  LIVEKIT_URL: '',
-  LIVEKIT_TOKEN_ENDPOINT: '',
+  LIVEKIT_URL: 'wss://skyblue-ai-production-twbr8btp.livekit.cloud',
+  LIVEKIT_TOKEN_ENDPOINT: 'https://csnknftvueuptmdarssu.supabase.co/functions/v1/livekit-token',
   LIVEKIT_TEST_TOKEN: ''
 };
