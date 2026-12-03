@@ -105,3 +105,7 @@ pre.report{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bord
 .brand-logo{height:42px;width:auto;max-width:180px;object-fit:contain;background:#071a3d;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:5px 8px}
 .gate-logo{display:block;width:min(260px,78%);max-height:110px;object-fit:contain;margin:0 auto 14px;background:#071a3d;border-radius:14px;padding:12px}
 @media(max-width:560px){.brand-logo{height:34px;max-width:128px}.topbar h1{font-size:17px}}
+.lk-subtitle{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.lk-sub-original{font-size:15px;color:var(--muted)}
+.lk-sub-translated{font-size:22px;font-weight:700;margin-top:6px}
+.lk-notes{white-space:pre-wrap;max-height:420px;overflow:auto}
