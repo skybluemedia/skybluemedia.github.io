@@ -242,8 +242,19 @@ function errMsg(e){
 function showError(e){ const el = $('#err'); if(el){ el.textContent = errMsg(e); el.style.display = 'block'; } else alert(errMsg(e)); }
 async function refresh(){ D = await Store.getAll(token); render(); }
 async function act(action, payload){ try{ await Store.mutate(token, action, payload); await refresh(); }catch(e){ showError(e); } }
-function setLang(l){ lang = l; localStorage.setItem('aplc_lang', l); applyChrome(); if(D) render(); else boot(); }
+async function setLang(l){
+  const nameEl = $('#g-name'), codeEl = $('#g-code');
+  const nameVal = nameEl ? nameEl.value : '', codeVal = codeEl ? codeEl.value : '';
+  lang = l; localStorage.setItem('aplc_lang', l); applyChrome();
+  if(D){ render(); return; }
+  await boot();
+  const n2 = $('#g-name'), c2 = $('#g-code');
+  if(n2) n2.value = nameVal;
+  if(c2) c2.value = codeVal;
+}
+function toggleLang(){ setLang(lang === 'ar' ? 'en' : 'ar'); }
 function setTheme(th){ theme = th; localStorage.setItem('aplc_theme', th); applyChrome(); if(D) render(); else boot(); }
+function toggleTheme(){ setTheme(theme === 'dark' ? 'light' : 'dark'); }
 function setTab(tb){ tab = tb; render(); }
 async function doLogout(){ try{ await lkDisconnect(false); }catch(e){} try{ await Store.logout(token); }catch(e){} token = ''; D = null; localStorage.removeItem('aplc_token'); boot(); }
 async function doLogin(){
@@ -266,8 +277,8 @@ async function boot(){
   $('#app').innerHTML = `
   <div class="topbar"><div class="brand"><img class="brand-logo" src="logo.png?v=20261129-logo-i18n" alt="SkyBlue logo"><div><h1>AI Production Lead Console</h1><div class="sub">SkyBlue Media · Creative</div></div></div>
     <div class="top-actions"><span class="mode-chip">${LIVE ? t('live') : t('demo')}</span>
-    <button class="icon-btn" onclick="setTheme(theme==='dark'?'light':'dark')" aria-label="theme">◐</button>
-    <button class="icon-btn" onclick="setLang(lang==='ar'?'en':'ar')">${lang==='ar'?'EN':'ع'}</button></div></div>
+    <button class="icon-btn" onclick="toggleTheme()" aria-label="theme">◐</button>
+    <button class="icon-btn" onclick="toggleLang()">${lang==='ar'?'EN':'ع'}</button></div></div>
   <div class="gate"><div class="card">
     <img class="gate-logo" src="logo.png?v=20261129-logo-i18n" alt="SkyBlue logo">
     <h2 style="margin-top:0">${has ? t('login') : t('setup')}</h2>
@@ -294,8 +305,8 @@ function render(){
   $('#app').innerHTML = `
   <div class="topbar"><div class="brand"><img class="brand-logo" src="logo.png?v=20261129-logo-i18n" alt="SkyBlue logo"><div><h1>AI Production Lead Console</h1><div class="sub">SkyBlue Media · Creative — ${esc(me().name)} (${esc(me().job_title || me().role)})</div></div></div>
     <div class="top-actions"><span class="mode-chip">${LIVE ? t('live') : t('demo')}</span>
-    <button class="icon-btn" onclick="setTheme(theme==='dark'?'light':'dark')" aria-label="theme">◐</button>
-    <button class="icon-btn" onclick="setLang(lang==='ar'?'en':'ar')">${lang==='ar'?'EN':'ع'}</button>
+    <button class="icon-btn" onclick="toggleTheme()" aria-label="theme">◐</button>
+    <button class="icon-btn" onclick="toggleLang()">${lang==='ar'?'EN':'ع'}</button>
     <button class="icon-btn" onclick="doLogout()">${t('logout')}</button></div></div>
   <div class="layout">
     <nav class="nav">${navItems().map(([k,l]) => `<button class="${tab===k?'active':''}" onclick="setTab('${k}')">${l}</button>`).join('')}</nav>
