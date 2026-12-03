@@ -323,6 +323,21 @@ function startClocks(){
   tick(); clockTimer = setInterval(tick, 1000);
 }
 function daysLeft(d){ if(!d) return ''; const n = Math.ceil((new Date(d) - new Date(new Date().toDateString())) / 864e5); return n < 0 ? t('lateBy').replace('{n}', -n) : n === 0 ? t('today') : t('inDays').replace('{n}', n); }
+function creditTotals(){
+  const perEp = {}, perTool = {}, perEmp = {};
+  (D.shots||[]).forEach(sh => {
+    const c = +sh.credits_used || 0; if(!c) return;
+    if(sh.episode_id) perEp[sh.episode_id] = (perEp[sh.episode_id]||0) + c;
+    if(sh.tool) perTool[sh.tool] = (perTool[sh.tool]||0) + c;
+    if(sh.assignee_id) perEmp[sh.assignee_id] = (perEmp[sh.assignee_id]||0) + c;
+  });
+  (D.credit_logs||[]).forEach(c => {
+    const v = +c.credits || 0; if(!v) return;
+    if(c.episode_id) perEp[c.episode_id] = (perEp[c.episode_id]||0) + v;
+    if(c.tool) perTool[c.tool] = (perTool[c.tool]||0) + v;
+  });
+  return {perEp, perTool, perEmp};
+}
 function vDashboard(){
   const shots = D.shots || [];
   const waiting = shots.filter(s => s.stage === 'lead_review').length;
