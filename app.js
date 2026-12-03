@@ -272,15 +272,15 @@ async function doDemoSeed(){
 async function boot(){
   clearInterval(clockTimer);
   let has = false;
-  try{ has = await Store.hasLead(); }catch(e){ $('#app').innerHTML = '<div class="gate"><div class="card"><img class="gate-logo" src="logo.png?v=20261204-logo" alt="SkyBlue logo"><div class="error">' + esc(errMsg(e)) + '</div><p class="small">' + t('configHint') + '</p></div></div>'; return; }
+  try{ has = await Store.hasLead(); }catch(e){ $('#app').innerHTML = '<div class="gate"><div class="card"><div class="error">' + esc(errMsg(e)) + '</div><p class="small">' + t('configHint') + '</p></div></div>'; return; }
   if(token){ try{ await refresh(); return; }catch(e){ token = ''; localStorage.removeItem('aplc_token'); } }
   $('#app').innerHTML = `
-  <div class="topbar"><div class="brand"><img class="brand-logo" src="logo.png?v=20261204-logo" alt="SkyBlue logo"><div><h1>AI Production Lead Console</h1><div class="sub">SkyBlue Media · Creative</div></div></div>
+  <div class="topbar"><div class="brand"><div><h1>AI Production Lead Console</h1><div class="sub">SkyBlue Media · Creative</div></div></div>
     <div class="top-actions"><span class="mode-chip">${LIVE ? t('live') : t('demo')}</span>
     <button class="icon-btn" onclick="toggleTheme()" aria-label="theme">◐</button>
     <button class="icon-btn" onclick="toggleLang()">${lang==='ar'?'EN':'ع'}</button></div></div>
   <div class="gate"><div class="card">
-    <img class="gate-logo" src="logo.png?v=20261204-logo" alt="SkyBlue logo">
+    
     <h2 style="margin-top:0">${has ? t('login') : t('setup')}</h2>
     <div id="err" class="error" style="display:none"></div>
     <label>${t('name')}</label><input id="g-name" autocomplete="username">
@@ -303,7 +303,7 @@ function render(){
   clearInterval(clockTimer);
   const views = {dashboard:vDashboard,board:vBoard,review:vReview,script:vScript,tasks:vTasks,bible:vBible,credits:vCredits,meetings:vMeetings,prompts:vPrompts,reports:vReports,requests:vRequests,employees:vEmployees};
   $('#app').innerHTML = `
-  <div class="topbar"><div class="brand"><img class="brand-logo" src="logo.png?v=20261204-logo" alt="SkyBlue logo"><div><h1>AI Production Lead Console</h1><div class="sub">SkyBlue Media · Creative — ${esc(me().name)} (${esc(me().job_title || me().role)})</div></div></div>
+  <div class="topbar"><div class="brand"><div><h1>AI Production Lead Console</h1><div class="sub">SkyBlue Media · Creative — ${esc(me().name)} (${esc(me().job_title || me().role)})</div></div></div>
     <div class="top-actions"><span class="mode-chip">${LIVE ? t('live') : t('demo')}</span>
     <button class="icon-btn" onclick="toggleTheme()" aria-label="theme">◐</button>
     <button class="icon-btn" onclick="toggleLang()">${lang==='ar'?'EN':'ع'}</button>
