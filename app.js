@@ -671,6 +671,7 @@ async function lkConnect(){
     LK.status = t('lkConnectFail') + ': ' + (e.message || e);
   }
   lkRender();
+  if(LK.connected && LK.mic) setTimeout(() => { if(LK.connected && !LK.listening) lkStartListening(); }, 350);
 }
 async function lkDisconnect(update){
   lkStopListening();
@@ -755,6 +756,15 @@ async function lkTranslate(text, source, target){
       const out = String((d.responseData && d.responseData.translatedText) || '').trim();
       const bad = /MYMEMORY WARNING|INVALID|QUERY LENGTH LIMIT|NO QUERY SPECIFIED/i.test(out);
       if(out && !bad && lkNorm(out) !== lkNorm(clean)) return {text:out, provider:'MyMemory'};
+    }
+  }catch(e){}
+  try{
+    const gurl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + encodeURIComponent(lkApiCode(source)) + '&tl=' + encodeURIComponent(lkApiCode(target)) + '&dt=t&q=' + encodeURIComponent(clean);
+    const r = await fetch(gurl);
+    if(r.ok){
+      const d = await r.json();
+      const out = (Array.isArray(d) && Array.isArray(d[0])) ? d[0].map(x => (x && x[0]) || '').join('').trim() : '';
+      if(out && lkNorm(out) !== lkNorm(clean)) return {text:out, provider:'Google Translate'};
     }
   }catch(e){}
   if(CFG.TRANSLATE_ENDPOINT){
