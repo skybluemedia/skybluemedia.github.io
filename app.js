@@ -638,6 +638,7 @@ function lkAttachEvents(room){
   room.on(lkEvent('TrackSubscribed'), () => { LK.participantsDirty = true; lkRenderParticipants(); });
   room.on(lkEvent('TrackUnsubscribed'), track => { try{ track.detach().forEach(el => el.remove()); }catch(e){} LK.participantsDirty = true; lkRenderParticipants(); });
   room.on(lkEvent('ParticipantConnected'), () => { LK.participantsDirty = true; lkRenderParticipants(); });
+  ['TrackPublished','TrackUnpublished','LocalTrackPublished','LocalTrackUnpublished','TrackMuted','TrackUnmuted'].forEach(ev => { try{ room.on(lkEvent(ev), () => { LK.participantsDirty = true; lkRenderParticipants(); }); }catch(e){} });
   room.on(lkEvent('ParticipantDisconnected'), () => { LK.participantsDirty = true; lkRenderParticipants(); });
   room.on(lkEvent('DataReceived'), (payload, participant) => lkReceiveData(payload, participant));
   room.on(lkEvent('Disconnected'), () => { LK.connected = false; LK.connecting = false; LK.screen = false; LK.participantsDirty = true; lkStopListening(); LK.status = t('lkDisconnected'); lkRender(); });
@@ -659,9 +660,11 @@ async function lkConnect(){
     lkAttachEvents(room);
     await room.connect(got.url, got.token);
     LK.connected = true; LK.connecting = false;
-    await room.localParticipant.setCameraEnabled(true);
-    await room.localParticipant.setMicrophoneEnabled(true);
-    LK.cam = true; LK.mic = true; LK.screen = false; LK.participantsDirty = true; LK.status = t('lkConnected');
+    LK.cam = false; LK.mic = false;
+    try{ await room.localParticipant.setCameraEnabled(true); LK.cam = true; }catch(e){ LK.status = t('lkConnectFail') + ': ' + (e.message || e); }
+    try{ await room.localParticipant.setMicrophoneEnabled(true); LK.mic = true; }catch(e){ LK.status = t('lkMicDenied') + ': ' + (e.message || e); }
+    LK.screen = false; LK.participantsDirty = true;
+    if(LK.cam && LK.mic) LK.status = t('lkConnected');
   }catch(e){
     if(LK.room){ try{ await LK.room.disconnect(); }catch(e2){} }
     LK.connected = false; LK.connecting = false; LK.room = null; LK.participantsDirty = true;
@@ -715,15 +718,18 @@ function lkRenderParticipants(){
   const list = lkParticipantList();
   if(!list.length){ grid.innerHTML = '<div class="lk-empty">' + esc(t('lkNoParticipants')) + '</div>'; return; }
   grid.innerHTML = list.map((x,i) => `<div class="lk-tile"><video id="lk-video-${i}" autoplay playsinline ${x.local ? 'muted' : ''}></video><div class="lk-name">${esc(x.p.name || x.p.identity || '')}${x.local ? ' (' + esc(t('lkYou')) + ')' : ''}</div><div class="lk-audio" id="lk-audio-${i}"></div></div>`).join('');
+  let missingVideo = false;
   list.forEach((x,i) => {
     const v = $('#lk-video-' + i);
     const vt = lkTracksOfKind(x.p, 'video')[0];
-    if(v && vt){ try{ vt.attach(v); }catch(e){} }
+    if(v && vt){ try{ vt.attach(v); v.play && v.play().catch(()=>{}); }catch(e){} }
+    else missingVideo = true;
     if(!x.local){
       const holder = $('#lk-audio-' + i);
-      lkTracksOfKind(x.p, 'audio').forEach(tr => { try{ const el = tr.attach(); el.autoplay = true; holder.appendChild(el); }catch(e){} });
+      lkTracksOfKind(x.p, 'audio').forEach(tr => { try{ const el = tr.attach(); el.autoplay = true; holder.appendChild(el); el.play && el.play().catch(()=>{}); }catch(e){} });
     }
   });
+  if(missingVideo && LK.connected) setTimeout(() => { LK.participantsDirty = true; lkRenderParticipants(); }, 700);
 }
 function lkNorm(s){ return String(s || '').trim().toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[.!?؟،,;:]+$/,'').replace(/\s+/g,' '); }
 function lkGlossary(text, source, target){
