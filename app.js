@@ -829,7 +829,12 @@ function lkSpeak(text, target){
 }
 function lkTime(iso){ try{ return new Date(iso).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}); }catch(e){ return ''; } }
 function lkLogHtml(){
-  return lkChatEntries().slice(-80).map(e => `<div class="lk-entry"><div class="lk-meta"><b>${esc(e.from)}</b><span>${esc(lkTime(e.ts))}</span><span>${esc(lkLabel(e.source))} → ${esc(lkLabel(e.target))}</span>${e.provider ? `<span>${esc(e.provider)}</span>` : ''}</div><div class="lk-original">${esc(e.original)}</div><div class="lk-translated">${esc(e.translated)}</div></div>`).join('') || '<div class="small">' + esc(t('lkNoEntries')) + '</div>';
+  const myName = me() ? me().name : '';
+  return lkChatEntries().slice(-80).map(e => {
+    const mine = e.from === myName;
+    const text = mine ? e.original : (e.source === e.target ? e.original : (e.translated || '…'));
+    return `<div class="lk-entry"><div class="lk-meta"><b>${esc(e.from)}</b><span>${esc(lkTime(e.ts))}</span></div><div class="lk-translated">${esc(text)}</div></div>`;
+  }).join('') || '<div class="small">' + esc(t('lkNoEntries')) + '</div>';
 }
 function lkAddEntry(entry){ LK.log.push(entry); if(LK.log.length > 120) LK.log = LK.log.slice(-120); lkRender(); }
 async function lkPublish(entry){
@@ -868,7 +873,7 @@ async function lkHandleFinal(text){
   lkRender();
   lkEnsureChatTranslations();
 }
-function lkStartListening(langOverride){
+async function lkStartListening(langOverride){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR){ LK.status = t('lkSpeechUnsupported'); lkRender(); return; }
   if(LK.listening) return;
@@ -880,9 +885,12 @@ function lkStartListening(langOverride){
     let interim = '';
     for(let i = e.resultIndex; i < e.results.length; i++){
       const tx = e.results[i][0].transcript;
-      if(e.results[i].isFinal) lkHandleFinal(tx); else interim += tx;
+      if(e.results[i].isFinal) LK.dictFinal = ((LK.dictFinal || '') + ' ' + tx).trim(); else interim += tx;
     }
-    LK.interim = interim; lkRender();
+    LK.interim = interim;
+    const inp = $('#lk-manual');
+    if(inp) inp.value = [LK.dictBase || '', LK.dictFinal || '', interim].filter(Boolean).join(' ').trim();
+    lkUpdateComposerBtn(); lkRender();
   };
   rec.onerror = e => {
     if(LK.source === 'tl' && recLang === 'fil-PH' && meta.fallbackRec && (e.error === 'language-not-supported' || e.error === 'service-not-allowed')){
@@ -899,6 +907,8 @@ function lkStartListening(langOverride){
     if(LK.wantListening) setTimeout(() => { if(LK.wantListening && !LK.listening) lkStartListening(recLang); }, 250);
   };
   LK.rec = rec; LK.recLang = recLang; LK.wantListening = true; LK.listening = true; LK.status = t('lkListening');
+  const inp0 = $('#lk-manual'); LK.dictBase = inp0 ? inp0.value.trim() : ''; LK.dictFinal = '';
+  try{ const stream = await navigator.mediaDevices.getUserMedia({audio:true}); stream.getTracks().forEach(tr => tr.stop()); }catch(e){ LK.listening = false; LK.wantListening = false; LK.status = t('lkMicDenied'); lkRender(); return; }
   try{ rec.start(); }catch(e){ LK.listening = false; LK.wantListening = false; LK.status = t('lkSpeechError') + ': ' + e.message; }
   lkRender();
 }
@@ -912,7 +922,7 @@ function lkSetSource(v){ if(LK.listening) lkStopListening(); LK.source = v; loca
 function lkSetTarget(v){ LK.target = v; localStorage.setItem('aplc_lk_target', v); lkRender(); }
 function lkManual(){ const v = $('#lk-manual'); if(v && v.value.trim()){ const tx = v.value; v.value = ''; lkUpdateComposerBtn(); lkHandleFinal(tx); } }
 function lkComposerAction(){ if(LK.listening){ lkStopListening(); return; } const v = $('#lk-manual'); if(v && v.value.trim()) lkManual(); else lkRecordVoice(); }
-function lkUpdateComposerBtn(){ const b = $('#lk-action-btn'); const v = $('#lk-manual'); if(!b) return; const hasText = !!(v && v.value.trim()); b.innerHTML = hasText ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>'; b.classList.toggle('recording', !!LK.listening); }
+function lkUpdateComposerBtn(){ const b = $('#lk-action-btn'); const v = $('#lk-manual'); if(!b) return; const hasText = !!(v && v.value.trim()) && !LK.listening; b.innerHTML = hasText ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>'; b.classList.toggle('recording', !!LK.listening); }
 async function lkClearChat(){ if(!confirm(t('lkClearChatConfirm'))) return; try{ if(LIVE) await Store.clearChat(token); else await Store.mutate(token, 'clear_chat', {}); LK.chatTr = {}; await refresh(); }catch(e){ showError(e); } }
 
 function lkWordListMap(){
