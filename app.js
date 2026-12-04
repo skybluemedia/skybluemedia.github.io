@@ -392,6 +392,7 @@ function shotCard(s, inReview){
     <div class="desc">${esc(s.description)}</div>
     <div class="small">${esc(profileName(s.assignee_id))} · ${s.due_date ? esc(s.due_date) + ' · ' + daysLeft(s.due_date) : t('noDue')} · ${t('creditsLabel')}: ${s.credits_used||0}</div>
     ${uploads.length ? `<div class="small">${t('latestUpload')}: <a href="${esc(uploads[uploads.length-1].drive_link)}" target="_blank" rel="noopener">v${uploads[uploads.length-1].version} — ${esc(uploads[uploads.length-1].file_name||t('fileWord'))}</a></div>` : ''}
+    ${(() => { const ep = (D.episodes||[]).find(e => e.id === s.episode_id); return ep && ep.drive_folder ? `<div class="small"><a href="${esc(ep.drive_folder)}" target="_blank" rel="noopener">${t('driveFolderShort')}</a></div>` : ''; })()}
     ${!inReview && canMove ? `<div class="row" style="margin-top:8px">
       ${idx > 0 ? `<button class="btn ghost" onclick="act('move_shot',{id:'${s.id}',stage:'${STAGES[idx-1]}'})">◀</button>` : ''}
       ${idx < STAGES.length-1 ? `<button class="btn ghost" onclick="act('move_shot',{id:'${s.id}',stage:'${STAGES[idx+1]}'})">▶</button>` : ''}
@@ -401,7 +402,7 @@ function shotCard(s, inReview){
     <details style="margin-top:8px"><summary class="small">${t('creditsNotesDrive')}</summary>
       <label>${t('creditsUsed')}</label><input id="cr-${s.id}" type="number" value="${s.credits_used||0}">
       <label>${t('notes')}</label><input id="nt-${s.id}" value="${esc(s.notes||'')}">
-      <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="saveShotWorking('${s.id}')">${t('save')}</button></div>
+      ${isLead() ? `<label>${t('assignee')}</label><select id="asg-${s.id}"><option value="">—</option>${(D.profiles||[]).filter(p=>p.active).map(p => `<option value="${p.id}" ${p.id===s.assignee_id?'selected':''}>${esc(p.name)}</option>`).join('')}</select><div class="row" style="margin-top:8px"><button class="btn ghost" onclick="act('save_shot',{id:'${s.id}',assignee_id:$('#asg-${s.id}').value,credits_used:$('#cr-${s.id}').value,notes:$('#nt-${s.id}').value,due_date:'${s.due_date||''}'})">${t('save')}</button></div>` : `<div class="row" style="margin-top:8px"><button class="btn ghost" onclick="saveShotWorking('${s.id}')">${t('save')}</button></div>`}
       <label>${t('uploadedFileName')}</label><input id="uf-${s.id}" placeholder="shot_v1.mp4">
       <label>${t('driveLink')}</label><input id="ul-${s.id}" placeholder="https://drive.google.com/...">
       <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="recordUpload('${s.id}')">${t('recordLink')}</button></div>
@@ -428,6 +429,7 @@ function vBoard(){
   else if(boardFilter !== 'all') shots = shots.filter(s => s.episode_id === boardFilter);
   return `
   <div class="card"><div class="row">
+    ${isLead() ? `<button class="btn ghost" onclick="setTab('credits')">${t('newEpisode')}</button>` : ''}
     <button class="btn ${boardFilter==='all'?'':'ghost'}" onclick="boardFilter='all';render()">${t('all')}</button>
     <button class="btn ${boardFilter==='mine'?'':'ghost'}" onclick="boardFilter='mine';render()">${t('myShots')}</button>
     ${eps.map(e => `<button class="btn ${boardFilter===e.id?'':'ghost'}" onclick="boardFilter='${e.id}';render()">${esc(e.code)}</button>`).join('')}
