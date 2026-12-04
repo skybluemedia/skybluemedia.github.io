@@ -917,10 +917,12 @@ function lkStopListening(){
   if(LK.rec){ try{ LK.rec.stop(); }catch(e){} }
   LK.listening = false;
   if(LK.status === t('lkListening')) LK.status = t('lkStopped');
+  lkRender();
 }
 function lkSetSource(v){ if(LK.listening) lkStopListening(); LK.source = v; localStorage.setItem('aplc_lk_source', v); LK.interim = ''; lkRender(); }
 function lkSetTarget(v){ LK.target = v; localStorage.setItem('aplc_lk_target', v); lkRender(); }
 function lkManual(){ const v = $('#lk-manual'); if(v && v.value.trim()){ const tx = v.value; v.value = ''; lkUpdateComposerBtn(); lkHandleFinal(tx); } }
+function lkRecordVoice(){ lkStartListening(); }
 function lkComposerAction(){ if(LK.listening){ lkStopListening(); return; } const v = $('#lk-manual'); if(v && v.value.trim()) lkManual(); else lkRecordVoice(); }
 function lkUpdateComposerBtn(){ const b = $('#lk-action-btn'); const v = $('#lk-manual'); if(!b) return; const hasText = !!(v && v.value.trim()) && !LK.listening; b.innerHTML = hasText ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>'; b.classList.toggle('recording', !!LK.listening); }
 async function lkClearChat(){ if(!confirm(t('lkClearChatConfirm'))) return; try{ if(LIVE) await Store.clearChat(token); else await Store.mutate(token, 'clear_chat', {}); LK.chatTr = {}; await refresh(); }catch(e){ showError(e); } }
