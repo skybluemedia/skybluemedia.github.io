@@ -114,3 +114,5 @@ pre.report{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bord
 @media (max-width:480px){.lk-grid{gap:8px}.lk-tile,.lk-tile video{min-height:120px}}
 
 .lk-translated{font-weight:700;font-size:1.05em;margin-top:4px}
+
+.lk-card{display:flex;flex-direction:column}.lk-log{flex:1;min-height:320px}.chat-composer{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px;margin-top:10px}.chat-input{flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:10px 6px;font:inherit}.chat-input::placeholder{color:var(--muted)}.chat-icon-btn{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:0;background:var(--sky);color:#fff;display:grid;place-items:center;cursor:pointer}.chat-icon-btn.recording{background:var(--red)}
