@@ -911,7 +911,6 @@ async function lkStartListening(langOverride){
   };
   LK.rec = rec; LK.recLang = recLang; LK.wantListening = true; LK.listening = true; LK.status = t('lkListening');
   const inp0 = $('#lk-manual'); LK.dictBase = inp0 ? inp0.value.trim() : ''; LK.dictFinal = '';
-  try{ const stream = await navigator.mediaDevices.getUserMedia({audio:true}); stream.getTracks().forEach(tr => tr.stop()); }catch(e){ LK.listening = false; LK.wantListening = false; LK.status = t('lkMicDenied'); lkRender(); return; }
   try{ rec.start(); }catch(e){ LK.listening = false; LK.wantListening = false; LK.status = t('lkSpeechError') + ': ' + e.message; }
   lkRender();
 }
@@ -1029,7 +1028,7 @@ function lkRender(){
 }
 function lkAfterRender(){
   LK.participantsDirty = true; lkRender(); lkEnsureChatTranslations();
-  if(!LK.chatTimer){ LK.chatTimer = setInterval(async () => { if(tab !== 'meetings' || !token) return; try{ D = await Store.getAll(token); lkRender(); lkEnsureChatTranslations(); }catch(e){} }, 3000); }
+  if(!LK.chatTimer){ LK.chatTimer = setInterval(async () => { if(tab !== 'meetings' || !token || LK.listening) return; try{ D = await Store.getAll(token); lkRender(); lkEnsureChatTranslations(); }catch(e){} }, 3000); }
 }
 function lkLangOptions(selected){
   return LK_LANGS.map(l => `<option value="${l.code}" ${selected === l.code ? 'selected' : ''}>${esc(lkLabel(l.code))}</option>`).join('');
