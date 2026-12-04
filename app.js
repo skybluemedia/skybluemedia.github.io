@@ -11,8 +11,8 @@ const STAGES = ['assigned','generating','lead_review','revisions','sent_dubai','
 const STAGE_LABEL = {assigned:'Assigned',generating:'Generating',lead_review:'Lead Review',revisions:'Revisions',sent_dubai:'Sent to Dubai',approved:'Approved'};
 
 const I18N = {
-  ar:{dashboard:'لوحة اليوم',board:'اللوحة',review:'المراجعة',script:'السكريبت',bible:'الاستمرارية',credits:'الكريديت',meetings:'الاجتماعات',prompts:'البرومبتات',reports:'التقارير',requests:'الطلبات',employees:'الموظفون',tasks:'المهام',logout:'خروج',login:'دخول',setup:'إنشاء حساب الليد',name:'الاسم كما سجّله الليد',code:'الكود',live:'متصل — مزامنة بين الأجهزة',demo:'وضع تجربة محلي',totalShots:'إجمالي الشوتات',waiting:'بانتظار مراجعتي',withDubai:'مع دبي',approved:'معتمدة',priorities:'أولويات اليوم',deadlines:'أقرب المواعيد',workload:'حمل الفريق',creditsRing:'استهلاك الكريديت',gateLoginHint:'الدخول بالاسم والكود اللذين أصدرهما الليد. لا يوجد تسجيل ذاتي.',gateSetupHint:'أول تشغيل ينشئ حساب الليد فقط. بعدها الليد ينشئ حسابات الموظفين من الداخل.',demoSeed:'بيانات تجريبية سريعة',configHint:'تأكد من تشغيل supabase/schema.sql ومن قيم config.js.',localNotice:'وضع التجربة المحلي: البيانات على هذا الجهاز فقط. للمزامنة بين جهازين املأ config.js بقيم Supabase حسب README.',noPriorities:'لا أولويات عاجلة الآن.',withinBudget:'ضمن الميزانية',overBudget:'تجاوز الميزانية',warning80:'80%+',noDeadlines:'لا مواعيد مضبوطة.',noTeam:'لا فريق بعد.',lateBy:'متأخر {n} يوم',today:'اليوم',inDays:'بعد {n} يوم',reviewPrefix:'مراجعة',revisionsPrefix:'تعديلات',latePrefix:'متأخر',creditsPrefix:'كريديت',cityClocks:'ساعات المدن',overlapTitle:'مكتشف التداخل (بتوقيت القاهرة)',overlapHint:'أخضر: الكل داخل 09:00–18:00 · أصفر: داخل 07:00–21:00 · باهت: تجنّب',meetingsTitle:'الاجتماعات',noMeetings:'لا اجتماعات.',newMeeting:'اجتماع جديد',title:'العنوان',notes:'ملاحظات',add:'إضافة',followTask:'مهمة متابعة',captionText:'كابشن (النص)',captionTranslation:'الترجمة',addCaption:'إضافة كابشن',deleteMeeting:'حذف الاجتماع',savedCaptionsNote:'سجل LiveKit أعلاه مباشر داخل الجلسة؛ الكابشنز اليدوية هنا تبقى محفوظة مع الاجتماع عند الحاجة.',lkTitle:'غرفة LiveKit — فيديو وترجمة صوتية لايف',lkIntro:'اجتماع فيديو عبر LiveKit مع ترجمة صوتية فورية بين لغات متعددة. يسمع التطبيق كلامك، يترجمه، يرسله عبر LiveKit Data Channel، وينطقه عند المستمع إذا كان النطق مفعّلًا. جودة الترجمة تعتمد على وضوح الصوت والخدمة.',lkSetup:'إعداد LiveKit غير مكتمل: املأ LIVEKIT_URL وLIVEKIT_TOKEN_ENDPOINT في config.js، أو ضع LIVEKIT_TEST_TOKEN قصير العمر للاختبار. سر LiveKit لا يوضع في الواجهة أبدًا.',lkSdkMissing:'مكتبة LiveKit لم تُحمّل. تحقق من الاتصال أو حدّث الصفحة.',lkRoom:'اسم/كود الغرفة',lkParticipant:'اسم المشارك',lkConnection:'حالة الاتصال',lkConnect:'اتصال',lkDisconnect:'قطع الاتصال',lkMicOn:'تشغيل الميكروفون',lkMicOff:'كتم الميكروفون',lkCamOn:'تشغيل الكاميرا',lkCamOff:'إيقاف الكاميرا',lkScreenStart:'مشاركة الشاشة',lkScreenStop:'إيقاف المشاركة',lkConnected:'متصل بـ LiveKit',lkDisconnected:'غير متصل',lkConnecting:'جارٍ الاتصال بـ LiveKit…',lkSource:'لغة المصدر',lkTarget:'لغة الهدف',lkListenStart:'بدء الاستماع',lkListenStop:'إيقاف الاستماع',lkSpeakAuto:'النطق التلقائي عند الاستقبال',lkVoice:'صوت النطق',lkDefaultVoice:'الصوت الافتراضي',lkNoVoice:'لا يوجد صوت مناسب للغة الهدف على هذا الجهاز؛ قد يستخدم المتصفح صوتًا افتراضيًا أو لا ينطق بدقة.',lkInterim:'النص الجاري سماعه',lkManual:'تجربة يدوية / إرسال نص للغرفة',lkManualPlaceholder:'اكتب عبارة بلغة المصدر',lkTranslateSend:'ترجم وأرسل',lkClearLog:'مسح السجل',lkLog:'سجل المحادثة',lkNoEntries:'لا مقاطع بعد. اتصل بالغرفة وابدأ الاستماع أو جرّب الإدخال اليدوي.',lkLocalOnly:'ترجمة محلية فقط — اتصل بـ LiveKit لإرسالها لبقية المشاركين.',lkSent:'أُرسلت الترجمة عبر LiveKit.',lkListening:'جارٍ الاستماع… تحدث الآن.',lkStopped:'توقف الاستماع.',lkSpeechUnsupported:'التعرف على الصوت غير مدعوم هنا. استخدم Chrome أو Edge على HTTPS، أو اكتب النص يدويًا.',lkMicDenied:'الميكروفون غير مسموح. فعّل إذن الميكروفون للمتصفح ثم حاول مرة أخرى.',lkSpeechError:'خطأ في التعرف على الصوت',lkTranslateFail:'تعذرت ترجمة هذا المقطع. تحقق من الاتصال أو جرّب عبارة أوضح.',lkVideo:'فيديو الاجتماع',lkNoParticipants:'لا مشاركين بعد. اتصل بالغرفة لبدء الفيديو.',lkYou:'أنت',lkTokenFail:'تعذر الحصول على توكن LiveKit',lkConnectFail:'تعذر الاتصال بـ LiveKit',lkDataFail:'تعذر إرسال الترجمة عبر LiveKit',cicadaTitle:'محضر اجتماع ذكي — نمط Cicada',cicadaIntro:'تفريغ ثنائي اللغة من سجل الاجتماع، ثم ملخص وقرارات ومهام وقاموس مصطلحات وتصدير. يعمل داخل المتصفح من الميكروفون أو الإدخال اليدوي.',liveSubtitle:'الترجمة الحية',notesTitle:'محضر الاجتماع',genNotes:'توليد المحضر',summary:'الملخص',decisions:'القرارات',actionItems:'المهام',keyPoints:'النقاط الأساسية',speakers:'المتحدثون',glossaryTitle:'قائمة الكلمات والمصطلحات',glossaryHint:'سطر لكل تصحيح: الخطأ=الصحيح. تطبق على الكلام قبل الترجمة.',glossaryPlaceholder:'مثال: سكاي بلو=SkyBlue',saveGlossary:'حفظ القائمة',exportMd:'تصدير Markdown',exportSrt:'تصدير SRT',exportDoc:'تصدير Word',copyNotes:'نسخ المحضر',createTasks:'إنشاء مهام الاجتماع',saveToMeeting:'حفظ في الاجتماع',selectMeeting:'اختر اجتماعًا',noTranscript:'لا يوجد تفريغ بعد. ابدأ الاستماع أو أضف نصًا يدويًا أولًا.',notesReady:'تم توليد المحضر.',tasksCreated:'تم إنشاء مهام الاجتماع.',savedToMeeting:'تم حفظ المحضر في الاجتماع.',noItems:'لا عناصر.'},
-  en:{dashboard:'Dashboard',board:'Board',review:'Review',script:'Script',bible:'Bible',credits:'Credits',meetings:'Meetings',prompts:'Prompts',reports:'Reports',requests:'Requests',employees:'Employees',tasks:'Tasks',logout:'Logout',login:'Login',setup:'Create Lead account',name:'Name as registered by the Lead',code:'Code',live:'Live — multi-device sync',demo:'Local demo mode',totalShots:'Total shots',waiting:'Waiting for my review',withDubai:'With Dubai',approved:'Approved',priorities:"Today's priorities",deadlines:'Next deadlines',workload:'Team workload',creditsRing:'Credit usage',gateLoginHint:'Sign in with the name and code issued by the Lead. There is no self-registration.',gateSetupHint:'The first run creates the Lead account only. The Lead then creates employee accounts from inside.',demoSeed:'Quick demo data',configHint:'Check that supabase/schema.sql ran and config.js values are correct.',localNotice:'Local demo mode: data stays on this device only. Fill config.js with Supabase values for multi-device sync.',noPriorities:'No urgent priorities now.',withinBudget:'Within budget',overBudget:'Over budget',warning80:'80%+',noDeadlines:'No deadlines set.',noTeam:'No team yet.',lateBy:'{n} days late',today:'Today',inDays:'In {n} days',reviewPrefix:'Review',revisionsPrefix:'Revisions',latePrefix:'Late',creditsPrefix:'Credits',cityClocks:'City clocks',overlapTitle:'Overlap finder (Cairo time)',overlapHint:'Green: everyone within 09:00–18:00 · Yellow: within 07:00–21:00 · Faded: avoid',meetingsTitle:'Meetings',noMeetings:'No meetings.',newMeeting:'New meeting',title:'Title',notes:'Notes',add:'Add',followTask:'Follow-up task',captionText:'Caption (text)',captionTranslation:'Translation',addCaption:'Add caption',deleteMeeting:'Delete meeting',savedCaptionsNote:'The LiveKit log above is live in-session; manual captions here stay saved with the meeting when needed.',lkTitle:'LiveKit room — video and live voice translation',lkIntro:'LiveKit video meeting with instant voice translation across multiple languages. The app hears your speech, translates it, sends it over the LiveKit Data Channel, and speaks it for listeners when speech is enabled. Translation quality depends on audio clarity and the service.',lkSetup:'LiveKit setup is incomplete: fill LIVEKIT_URL and LIVEKIT_TOKEN_ENDPOINT in config.js, or set a short-lived LIVEKIT_TEST_TOKEN for testing. Never put the LiveKit secret in the frontend.',lkSdkMissing:'The LiveKit SDK did not load. Check the connection or refresh the page.',lkRoom:'Room name/code',lkParticipant:'Participant name',lkConnection:'Connection status',lkConnect:'Connect',lkDisconnect:'Disconnect',lkMicOn:'Unmute microphone',lkMicOff:'Mute microphone',lkCamOn:'Turn camera on',lkCamOff:'Turn camera off',lkScreenStart:'Share screen',lkScreenStop:'Stop sharing',lkConnected:'Connected to LiveKit',lkDisconnected:'Disconnected',lkConnecting:'Connecting to LiveKit…',lkSource:'Source language',lkTarget:'Target language',lkListenStart:'Start listening',lkListenStop:'Stop listening',lkSpeakAuto:'Speak translations automatically',lkVoice:'Speech voice',lkDefaultVoice:'Default voice',lkNoVoice:'No suitable voice for the target language on this device; the browser may use a default voice or speak inaccurately.',lkInterim:'Live heard text',lkManual:'Manual test / send text to room',lkManualPlaceholder:'Type a phrase in the source language',lkTranslateSend:'Translate and send',lkClearLog:'Clear log',lkLog:'Conversation log',lkNoEntries:'No segments yet. Connect to the room and start listening, or try manual input.',lkLocalOnly:'Local translation only — connect to LiveKit to send it to other participants.',lkSent:'Translation sent over LiveKit.',lkListening:'Listening… speak now.',lkStopped:'Listening stopped.',lkSpeechUnsupported:'Speech recognition is not supported here. Use Chrome or Edge over HTTPS, or type manually.',lkMicDenied:'Microphone permission denied. Enable microphone access for the browser and try again.',lkSpeechError:'Speech recognition error',lkTranslateFail:'Could not translate this segment. Check the connection or try a clearer phrase.',lkVideo:'Meeting video',lkNoParticipants:'No participants yet. Connect to the room to start video.',lkYou:'You',lkTokenFail:'Could not get a LiveKit token',lkConnectFail:'Could not connect to LiveKit',lkDataFail:'Could not send translation over LiveKit',cicadaTitle:'Smart meeting notes — Cicada-style',cicadaIntro:'Bilingual transcript from the meeting log, then summary, decisions, action items, a glossary and export. Runs in the browser from the microphone or manual input.',liveSubtitle:'Live subtitles',notesTitle:'Meeting notes',genNotes:'Generate notes',summary:'Summary',decisions:'Decisions',actionItems:'Action items',keyPoints:'Key points',speakers:'Speakers',glossaryTitle:'Word list and glossary',glossaryHint:'One fix per line: wrong=correct. Applied to speech before translation.',glossaryPlaceholder:'Example: sky bloo=SkyBlue',saveGlossary:'Save word list',exportMd:'Export Markdown',exportSrt:'Export SRT',exportDoc:'Export Word',copyNotes:'Copy notes',createTasks:'Create meeting tasks',saveToMeeting:'Save to meeting',selectMeeting:'Select a meeting',noTranscript:'No transcript yet. Start listening or add manual text first.',notesReady:'Meeting notes generated.',tasksCreated:'Meeting tasks created.',savedToMeeting:'Notes saved to the meeting.',noItems:'No items.'}
+  ar:{dashboard:'لوحة اليوم',board:'اللوحة',review:'المراجعة',script:'السكريبت',bible:'الاستمرارية',credits:'الكريديت',meetings:'الاجتماعات',prompts:'البرومبتات',reports:'التقارير',requests:'الطلبات',employees:'الموظفون',tasks:'المهام',logout:'خروج',login:'دخول',setup:'إنشاء حساب الليد',name:'الاسم كما سجّله الليد',code:'الكود',live:'متصل — مزامنة بين الأجهزة',demo:'وضع تجربة محلي',totalShots:'إجمالي الشوتات',waiting:'بانتظار مراجعتي',withDubai:'مع دبي',approved:'معتمدة',priorities:'أولويات اليوم',deadlines:'أقرب المواعيد',workload:'حمل الفريق',creditsRing:'استهلاك الكريديت',gateLoginHint:'الدخول بالاسم والكود اللذين أصدرهما الليد. لا يوجد تسجيل ذاتي.',gateSetupHint:'أول تشغيل ينشئ حساب الليد فقط. بعدها الليد ينشئ حسابات الموظفين من الداخل.',demoSeed:'بيانات تجريبية سريعة',configHint:'تأكد من تشغيل supabase/schema.sql ومن قيم config.js.',localNotice:'وضع التجربة المحلي: البيانات على هذا الجهاز فقط. للمزامنة بين جهازين املأ config.js بقيم Supabase حسب README.',noPriorities:'لا أولويات عاجلة الآن.',withinBudget:'ضمن الميزانية',overBudget:'تجاوز الميزانية',warning80:'80%+',noDeadlines:'لا مواعيد مضبوطة.',noTeam:'لا فريق بعد.',lateBy:'متأخر {n} يوم',today:'اليوم',inDays:'بعد {n} يوم',reviewPrefix:'مراجعة',revisionsPrefix:'تعديلات',latePrefix:'متأخر',creditsPrefix:'كريديت',cityClocks:'ساعات المدن',overlapTitle:'مكتشف التداخل (بتوقيت القاهرة)',overlapHint:'أخضر: الكل داخل 09:00–18:00 · أصفر: داخل 07:00–21:00 · باهت: تجنّب',meetingsTitle:'الاجتماعات',noMeetings:'لا اجتماعات.',newMeeting:'اجتماع جديد',title:'العنوان',notes:'ملاحظات',add:'إضافة',followTask:'مهمة متابعة',captionText:'كابشن (النص)',captionTranslation:'الترجمة',addCaption:'إضافة كابشن',deleteMeeting:'حذف الاجتماع',savedCaptionsNote:'سجل LiveKit أعلاه مباشر داخل الجلسة؛ الكابشنز اليدوية هنا تبقى محفوظة مع الاجتماع عند الحاجة.',lkTitle:'غرفة LiveKit — فيديو وترجمة صوتية لايف',lkSimpleTitle:'اجتماع وترجمة حية',lkStartMeeting:'ابدأ الاجتماع والترجمة',lkStopMeeting:'إنهاء الاجتماع',lkSteps:'١ فعّل الميكروفون والكاميرا، ٢ اتصل، ٣ اتكلم والترجمة هتظهر هنا.',lkAdvanced:'خيارات متقدمة',lkMoreTools:'أدوات إضافية وإدارة الاجتماعات',lkIntro:'اجتماع فيديو عبر LiveKit مع ترجمة صوتية فورية بين لغات متعددة. يسمع التطبيق كلامك، يترجمه، يرسله عبر LiveKit Data Channel، وينطقه عند المستمع إذا كان النطق مفعّلًا. جودة الترجمة تعتمد على وضوح الصوت والخدمة.',lkSetup:'إعداد LiveKit غير مكتمل: املأ LIVEKIT_URL وLIVEKIT_TOKEN_ENDPOINT في config.js، أو ضع LIVEKIT_TEST_TOKEN قصير العمر للاختبار. سر LiveKit لا يوضع في الواجهة أبدًا.',lkSdkMissing:'مكتبة LiveKit لم تُحمّل. تحقق من الاتصال أو حدّث الصفحة.',lkRoom:'اسم/كود الغرفة',lkParticipant:'اسم المشارك',lkConnection:'حالة الاتصال',lkConnect:'اتصال',lkDisconnect:'قطع الاتصال',lkPermBtn:'تفعيل الميكروفون والكاميرا',lkPermGranted:'تم تفعيل الميكروفون والكاميرا.',lkPermDenied:'تعذر تفعيل الميكروفون أو الكاميرا. اسمح بالإذن من نافذة المتصفح ثم حاول مرة أخرى.',lkMicOn:'تشغيل الميكروفون',lkMicOff:'كتم الميكروفون',lkCamOn:'تشغيل الكاميرا',lkCamOff:'إيقاف الكاميرا',lkScreenStart:'مشاركة الشاشة',lkScreenStop:'إيقاف المشاركة',lkConnected:'متصل بـ LiveKit',lkDisconnected:'غير متصل',lkConnecting:'جارٍ الاتصال بـ LiveKit…',lkSource:'لغة المصدر',lkTarget:'لغة الهدف',lkListenStart:'بدء الاستماع',lkListenStop:'إيقاف الاستماع',lkSpeakAuto:'النطق التلقائي عند الاستقبال',lkVoice:'صوت النطق',lkDefaultVoice:'الصوت الافتراضي',lkNoVoice:'لا يوجد صوت مناسب للغة الهدف على هذا الجهاز؛ قد يستخدم المتصفح صوتًا افتراضيًا أو لا ينطق بدقة.',lkInterim:'النص الجاري سماعه',lkManual:'تجربة يدوية / إرسال نص للغرفة',lkManualPlaceholder:'اكتب عبارة بلغة المصدر',lkTranslateSend:'ترجم وأرسل',lkClearLog:'مسح السجل',lkLog:'سجل المحادثة',lkNoEntries:'لا مقاطع بعد. اتصل بالغرفة وابدأ الاستماع أو جرّب الإدخال اليدوي.',lkLocalOnly:'ترجمة محلية فقط — اتصل بـ LiveKit لإرسالها لبقية المشاركين.',lkSent:'أُرسلت الترجمة عبر LiveKit.',lkListening:'جارٍ الاستماع… تحدث الآن.',lkStopped:'توقف الاستماع.',lkSpeechUnsupported:'التعرف على الصوت غير مدعوم هنا. استخدم Chrome أو Edge على HTTPS، أو اكتب النص يدويًا.',lkMicDenied:'الميكروفون غير مسموح. فعّل إذن الميكروفون للمتصفح ثم حاول مرة أخرى.',lkSpeechError:'خطأ في التعرف على الصوت',lkTranslateFail:'تعذرت ترجمة هذا المقطع. تحقق من الاتصال أو جرّب عبارة أوضح.',lkVideo:'فيديو الاجتماع',lkNoParticipants:'لا مشاركين بعد. اتصل بالغرفة لبدء الفيديو.',lkYou:'أنت',lkTokenFail:'تعذر الحصول على توكن LiveKit',lkConnectFail:'تعذر الاتصال بـ LiveKit',lkDataFail:'تعذر إرسال الترجمة عبر LiveKit',cicadaTitle:'محضر اجتماع ذكي — نمط Cicada',cicadaIntro:'تفريغ ثنائي اللغة من سجل الاجتماع، ثم ملخص وقرارات ومهام وقاموس مصطلحات وتصدير. يعمل داخل المتصفح من الميكروفون أو الإدخال اليدوي.',liveSubtitle:'الترجمة الحية',notesTitle:'محضر الاجتماع',genNotes:'توليد المحضر',summary:'الملخص',decisions:'القرارات',actionItems:'المهام',keyPoints:'النقاط الأساسية',speakers:'المتحدثون',glossaryTitle:'قائمة الكلمات والمصطلحات',glossaryHint:'سطر لكل تصحيح: الخطأ=الصحيح. تطبق على الكلام قبل الترجمة.',glossaryPlaceholder:'مثال: سكاي بلو=SkyBlue',saveGlossary:'حفظ القائمة',exportMd:'تصدير Markdown',exportSrt:'تصدير SRT',exportDoc:'تصدير Word',copyNotes:'نسخ المحضر',createTasks:'إنشاء مهام الاجتماع',saveToMeeting:'حفظ في الاجتماع',selectMeeting:'اختر اجتماعًا',noTranscript:'لا يوجد تفريغ بعد. ابدأ الاستماع أو أضف نصًا يدويًا أولًا.',notesReady:'تم توليد المحضر.',tasksCreated:'تم إنشاء مهام الاجتماع.',savedToMeeting:'تم حفظ المحضر في الاجتماع.',noItems:'لا عناصر.'},
+  en:{dashboard:'Dashboard',board:'Board',review:'Review',script:'Script',bible:'Bible',credits:'Credits',meetings:'Meetings',prompts:'Prompts',reports:'Reports',requests:'Requests',employees:'Employees',tasks:'Tasks',logout:'Logout',login:'Login',setup:'Create Lead account',name:'Name as registered by the Lead',code:'Code',live:'Live — multi-device sync',demo:'Local demo mode',totalShots:'Total shots',waiting:'Waiting for my review',withDubai:'With Dubai',approved:'Approved',priorities:"Today's priorities",deadlines:'Next deadlines',workload:'Team workload',creditsRing:'Credit usage',gateLoginHint:'Sign in with the name and code issued by the Lead. There is no self-registration.',gateSetupHint:'The first run creates the Lead account only. The Lead then creates employee accounts from inside.',demoSeed:'Quick demo data',configHint:'Check that supabase/schema.sql ran and config.js values are correct.',localNotice:'Local demo mode: data stays on this device only. Fill config.js with Supabase values for multi-device sync.',noPriorities:'No urgent priorities now.',withinBudget:'Within budget',overBudget:'Over budget',warning80:'80%+',noDeadlines:'No deadlines set.',noTeam:'No team yet.',lateBy:'{n} days late',today:'Today',inDays:'In {n} days',reviewPrefix:'Review',revisionsPrefix:'Revisions',latePrefix:'Late',creditsPrefix:'Credits',cityClocks:'City clocks',overlapTitle:'Overlap finder (Cairo time)',overlapHint:'Green: everyone within 09:00–18:00 · Yellow: within 07:00–21:00 · Faded: avoid',meetingsTitle:'Meetings',noMeetings:'No meetings.',newMeeting:'New meeting',title:'Title',notes:'Notes',add:'Add',followTask:'Follow-up task',captionText:'Caption (text)',captionTranslation:'Translation',addCaption:'Add caption',deleteMeeting:'Delete meeting',savedCaptionsNote:'The LiveKit log above is live in-session; manual captions here stay saved with the meeting when needed.',lkTitle:'LiveKit room — video and live voice translation',lkSimpleTitle:'Meeting and live translation',lkStartMeeting:'Start meeting and translation',lkStopMeeting:'End meeting',lkSteps:'1 Enable microphone and camera, 2 Connect, 3 Speak and translation appears here.',lkAdvanced:'Advanced options',lkMoreTools:'More tools and meeting management',lkIntro:'LiveKit video meeting with instant voice translation across multiple languages. The app hears your speech, translates it, sends it over the LiveKit Data Channel, and speaks it for listeners when speech is enabled. Translation quality depends on audio clarity and the service.',lkSetup:'LiveKit setup is incomplete: fill LIVEKIT_URL and LIVEKIT_TOKEN_ENDPOINT in config.js, or set a short-lived LIVEKIT_TEST_TOKEN for testing. Never put the LiveKit secret in the frontend.',lkSdkMissing:'The LiveKit SDK did not load. Check the connection or refresh the page.',lkRoom:'Room name/code',lkParticipant:'Participant name',lkConnection:'Connection status',lkConnect:'Connect',lkDisconnect:'Disconnect',lkPermBtn:'Enable microphone and camera',lkPermGranted:'Microphone and camera enabled.',lkPermDenied:'Could not enable microphone or camera. Allow permission in the browser prompt and try again.',lkMicOn:'Unmute microphone',lkMicOff:'Mute microphone',lkCamOn:'Turn camera on',lkCamOff:'Turn camera off',lkScreenStart:'Share screen',lkScreenStop:'Stop sharing',lkConnected:'Connected to LiveKit',lkDisconnected:'Disconnected',lkConnecting:'Connecting to LiveKit…',lkSource:'Source language',lkTarget:'Target language',lkListenStart:'Start listening',lkListenStop:'Stop listening',lkSpeakAuto:'Speak translations automatically',lkVoice:'Speech voice',lkDefaultVoice:'Default voice',lkNoVoice:'No suitable voice for the target language on this device; the browser may use a default voice or speak inaccurately.',lkInterim:'Live heard text',lkManual:'Manual test / send text to room',lkManualPlaceholder:'Type a phrase in the source language',lkTranslateSend:'Translate and send',lkClearLog:'Clear log',lkLog:'Conversation log',lkNoEntries:'No segments yet. Connect to the room and start listening, or try manual input.',lkLocalOnly:'Local translation only — connect to LiveKit to send it to other participants.',lkSent:'Translation sent over LiveKit.',lkListening:'Listening… speak now.',lkStopped:'Listening stopped.',lkSpeechUnsupported:'Speech recognition is not supported here. Use Chrome or Edge over HTTPS, or type manually.',lkMicDenied:'Microphone permission denied. Enable microphone access for the browser and try again.',lkSpeechError:'Speech recognition error',lkTranslateFail:'Could not translate this segment. Check the connection or try a clearer phrase.',lkVideo:'Meeting video',lkNoParticipants:'No participants yet. Connect to the room to start video.',lkYou:'You',lkTokenFail:'Could not get a LiveKit token',lkConnectFail:'Could not connect to LiveKit',lkDataFail:'Could not send translation over LiveKit',cicadaTitle:'Smart meeting notes — Cicada-style',cicadaIntro:'Bilingual transcript from the meeting log, then summary, decisions, action items, a glossary and export. Runs in the browser from the microphone or manual input.',liveSubtitle:'Live subtitles',notesTitle:'Meeting notes',genNotes:'Generate notes',summary:'Summary',decisions:'Decisions',actionItems:'Action items',keyPoints:'Key points',speakers:'Speakers',glossaryTitle:'Word list and glossary',glossaryHint:'One fix per line: wrong=correct. Applied to speech before translation.',glossaryPlaceholder:'Example: sky bloo=SkyBlue',saveGlossary:'Save word list',exportMd:'Export Markdown',exportSrt:'Export SRT',exportDoc:'Export Word',copyNotes:'Copy notes',createTasks:'Create meeting tasks',saveToMeeting:'Save to meeting',selectMeeting:'Select a meeting',noTranscript:'No transcript yet. Start listening or add manual text first.',notesReady:'Meeting notes generated.',tasksCreated:'Meeting tasks created.',savedToMeeting:'Notes saved to the meeting.',noItems:'No items.'}
 };
 
 Object.assign(I18N.ar, {
@@ -673,6 +673,15 @@ async function lkConnect(){
   lkRender();
   if(LK.connected && LK.mic) setTimeout(() => { if(LK.connected && !LK.listening) lkStartListening(); }, 350);
 }
+async function lkStartMeeting(){
+  await lkRequestPermissions();
+  if(!LK.connected && !LK.connecting) await lkConnect();
+  if(LK.connected && !LK.listening) lkStartListening();
+}
+async function lkStopMeeting(){
+  lkStopListening();
+  await lkDisconnect();
+}
 async function lkDisconnect(update){
   lkStopListening();
   if(LK.room){ try{ await LK.room.disconnect(); }catch(e){} }
@@ -689,6 +698,18 @@ async function lkToggleCam(){
   if(!LK.room) return;
   LK.cam = !LK.cam;
   try{ await LK.room.localParticipant.setCameraEnabled(LK.cam); }catch(e){ LK.cam = !LK.cam; LK.status = e.message || String(e); }
+  lkRender();
+}
+async function lkRequestPermissions(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ LK.status = t('lkSpeechUnsupported'); lkRender(); return; }
+  let audioOk = false, videoOk = false, lastErr = '';
+  try{ const s = await navigator.mediaDevices.getUserMedia({audio:true}); audioOk = true; s.getTracks().forEach(tr => tr.stop()); }catch(e){ lastErr = e.name || e.message || String(e); }
+  try{ const s = await navigator.mediaDevices.getUserMedia({video:true}); videoOk = true; s.getTracks().forEach(tr => tr.stop()); }catch(e){ lastErr = e.name || e.message || String(e); }
+  if(LK.room && LK.connected){
+    if(audioOk){ try{ await LK.room.localParticipant.setMicrophoneEnabled(true); LK.mic = true; }catch(e){} }
+    if(videoOk){ try{ await LK.room.localParticipant.setCameraEnabled(true); LK.cam = true; LK.participantsDirty = true; }catch(e){} }
+  }
+  LK.status = (audioOk && videoOk) ? t('lkPermGranted') : t('lkPermDenied') + (lastErr ? ': ' + lastErr : '');
   lkRender();
 }
 async function lkToggleScreen(){
@@ -727,7 +748,7 @@ function lkRenderParticipants(){
     else missingVideo = true;
     if(!x.local){
       const holder = $('#lk-audio-' + i);
-      lkTracksOfKind(x.p, 'audio').forEach(tr => { try{ const el = tr.attach(); el.autoplay = true; holder.appendChild(el); el.play && el.play().catch(()=>{}); }catch(e){} });
+      lkTracksOfKind(x.p, 'audio').forEach(tr => { try{ const el = tr.attach(); el.autoplay = true; el.volume = LK.speak ? 0.12 : 1; holder.appendChild(el); el.play && el.play().catch(()=>{}); }catch(e){} });
     }
   });
   if(missingVideo && LK.connected) setTimeout(() => { LK.participantsDirty = true; lkRenderParticipants(); }, 700);
@@ -821,26 +842,29 @@ async function lkPublish(entry){
     }catch(e2){ LK.status = t('lkDataFail') + ': ' + (e2.message || e2); return false; }
   }
 }
-function lkReceiveData(payload, participant){
+async function lkReceiveData(payload, participant){
   try{
     const msg = JSON.parse(new TextDecoder().decode(payload));
     if(!msg || msg.type !== 'speech') return;
     const entry = {from:msg.from || (participant && (participant.name || participant.identity)) || 'Participant', source:msg.source || '', target:msg.target || '', original:msg.original || '', translated:msg.translated || '', ts:msg.ts || new Date().toISOString(), provider:'LiveKit'};
+    if(entry.original && entry.source && LK.target && entry.target !== LK.target){
+      const tr = await lkTranslate(entry.original, entry.source, LK.target);
+      if(tr.text){ entry.translated = tr.text; entry.target = LK.target; entry.provider = tr.provider; }
+    }
     if(!entry.original && !entry.translated) return;
     lkAddEntry(entry);
-    lkSpeak(entry.translated, entry.target);
+    lkSpeak(entry.translated || entry.original, entry.target || entry.source);
   }catch(e){}
 }
 async function lkHandleFinal(text){
   const clean = lkApplyWordList(String(text || '').trim()); if(!clean) return;
   LK.interim = '';
   const tr = await lkTranslate(clean, LK.source, LK.target);
-  if(!tr.text){ LK.status = t('lkTranslateFail'); lkRender(); return; }
-  const entry = {from:(me() && me().name) || 'Me', source:LK.source, target:LK.target, original:clean, translated:tr.text, ts:new Date().toISOString(), provider:tr.provider};
+  const entry = {from:(me() && me().name) || 'Me', source:LK.source, target:LK.target, original:clean, translated:tr.text || '', ts:new Date().toISOString(), provider:tr.provider || 'Original only'};
   lkAddEntry(entry);
   const sent = await lkPublish(entry);
-  if(sent) LK.status = t('lkSent');
-  else { LK.status = t('lkLocalOnly'); lkSpeak(entry.translated, entry.target); }
+  if(sent) LK.status = tr.text ? t('lkSent') : t('lkTranslateFail');
+  else { LK.status = tr.text ? t('lkLocalOnly') : t('lkTranslateFail'); if(tr.text) lkSpeak(entry.translated, entry.target); }
   lkRender();
 }
 function lkStartListening(langOverride){
@@ -991,58 +1015,60 @@ function lkLangOptions(selected){
 function lkCard(){
   const cfg = lkConfigured();
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const hasTts = 'speechSynthesis' in window;
-  const hasVoice = lkVoicesFor(LK.target).length > 0;
-  return `<div class="card lk-card"><h3>${t('lkTitle')}</h3>
-  <p class="small">${t('lkIntro')}</p>
+  return `<div class="card lk-card"><h3>${t('lkSimpleTitle')}</h3>
+  <p class="small">${t('lkSteps')}</p>
   ${!cfg.ready ? `<div class="notice">${esc(cfg.reason)}</div>` : ''}
   ${!SR ? `<div class="notice">${t('lkSpeechUnsupported')}</div>` : ''}
-  ${!hasTts ? `<div class="notice">${t('lkNoVoice')}</div>` : ''}
-  ${hasTts && !hasVoice ? `<div class="notice">${t('lkNoVoice')}</div>` : ''}
   <div class="form-grid">
-    <div><label>${t('lkRoom')}</label><input id="lk-room" value="${esc(LK.roomName)}" onchange="LK.roomName=lkRoomName(this.value);localStorage.setItem('aplc_livekit_room',LK.roomName);lkRender()"></div>
-    <div><label>${t('lkParticipant')}</label><div class="vt-box">${esc((me() && me().name) || '—')}</div></div>
-    <div><label>${t('lkConnection')}</label><div class="vt-box" id="lk-conn">${LK.connected ? t('lkConnected') : (LK.connecting ? t('lkConnecting') : t('lkDisconnected'))}</div></div>
     <div><label>${t('lkSource')}</label><select id="lk-source" onchange="lkSetSource(this.value)">${lkLangOptions(LK.source)}</select></div>
     <div><label>${t('lkTarget')}</label><select id="lk-target" onchange="lkSetTarget(this.value)">${lkLangOptions(LK.target)}</select></div>
   </div>
   <div class="row" style="margin-top:10px">
-    <button class="btn" id="lk-connect-btn" onclick="lkConnect()" ${!cfg.ready || LK.connected || LK.connecting ? 'disabled' : ''}>${LK.connecting ? t('lkConnecting') : t('lkConnect')}</button>
-    <button class="btn ghost" id="lk-disconnect-btn" onclick="lkDisconnect()" ${!LK.connected && !LK.connecting ? 'disabled' : ''}>${t('lkDisconnect')}</button>
+    <button class="btn" id="lk-start-btn" onclick="lkStartMeeting()" ${!cfg.ready || LK.connecting ? 'disabled' : ''}>${LK.connecting ? t('lkConnecting') : t('lkStartMeeting')}</button>
+    <button class="btn ghost" id="lk-stop-btn" onclick="lkStopMeeting()" ${!LK.connected && !LK.connecting ? 'disabled' : ''}>${t('lkStopMeeting')}</button>
+  </div>
+  <div class="small" id="lk-status">${esc(LK.status || '')}</div>
+  <label>${t('lkInterim')}</label><div class="vt-box" id="lk-interim">${esc(LK.interim || '—')}</div>
+  <h3>${t('liveSubtitle')}</h3><div class="lk-subtitle" id="lk-subtitle">${lkSubtitleHtml()}</div>
+  <h3>${t('lkVideo')}</h3>
+  <div class="lk-grid" id="lk-grid"><div class="lk-empty">${t('lkNoParticipants')}</div></div>
+  <div class="row" style="margin-top:10px">
     <button class="btn ghost" id="lk-mic-btn" onclick="lkToggleMic()" ${!LK.connected ? 'disabled' : ''}>${LK.mic ? t('lkMicOff') : t('lkMicOn')}</button>
     <button class="btn ghost" id="lk-cam-btn" onclick="lkToggleCam()" ${!LK.connected ? 'disabled' : ''}>${LK.cam ? t('lkCamOff') : t('lkCamOn')}</button>
     <button class="btn ghost" id="lk-screen-btn" onclick="lkToggleScreen()" ${!LK.connected ? 'disabled' : ''}>${LK.screen ? t('lkScreenStop') : t('lkScreenStart')}</button>
-    <button class="btn" id="lk-listen-btn" onclick="LK.listening?lkStopListening():lkStartListening()">${LK.listening ? t('lkListenStop') : t('lkListenStart')}</button>
+    <button class="btn ghost" id="lk-disconnect-btn" onclick="lkDisconnect()" ${!LK.connected && !LK.connecting ? 'disabled' : ''}>${t('lkDisconnect')}</button>
     <label style="display:flex;gap:6px;align-items:center;color:var(--text)"><input type="checkbox" style="width:auto" ${LK.speak ? 'checked' : ''} onchange="LK.speak=this.checked"> ${t('lkSpeakAuto')}</label>
   </div>
-  <label>${t('lkVoice')}</label><select id="lk-voice" onchange="LK.voiceName=this.value">${lkVoiceOptions()}</select>
-  <h3>${t('lkVideo')}</h3>
-  <div class="lk-grid" id="lk-grid"><div class="lk-empty">${t('lkNoParticipants')}</div></div>
-  <label>${t('lkInterim')}</label><div class="vt-box" id="lk-interim">${esc(LK.interim || '—')}</div>
-  <div class="small" id="lk-status">${esc(LK.status || '')}</div>
-  <label>${t('lkManual')}</label>
-  <div class="row"><input id="lk-manual" placeholder="${t('lkManualPlaceholder')}" style="flex:1"><button class="btn ghost" onclick="lkManual()">${t('lkTranslateSend')}</button><button class="btn ghost" onclick="LK.log=[];lkRender()">${t('lkClearLog')}</button></div>
   <h3>${t('lkLog')}</h3><div class="lk-log" id="lk-log">${lkLogHtml()}</div>
-  <h3>${t('liveSubtitle')}</h3><div class="lk-subtitle" id="lk-subtitle">${lkSubtitleHtml()}</div>
-  <h3>${t('cicadaTitle')}</h3><p class="small">${t('cicadaIntro')}</p>
-  <label>${t('glossaryTitle')}</label><div class="small">${t('glossaryHint')}</div>
-  <textarea id="lk-wordlist" rows="3" placeholder="${t('glossaryPlaceholder')}">${esc(LK.wordList)}</textarea>
-  <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="lkSaveWordList()">${t('saveGlossary')}</button></div>
-  <label>${t('selectMeeting')}</label><select id="lk-meeting-select"><option value="">—</option>${(D.meetings||[]).map(m => `<option value="${m.id}">${esc(m.title)}</option>`).join('')}</select>
-  <div class="row" style="margin-top:10px">
-    <button class="btn" onclick="lkGenerateNotes()">${t('genNotes')}</button>
-    <button class="btn ghost" onclick="lkCopyNotes()">${t('copyNotes')}</button>
-    <button class="btn ghost" onclick="lkExportMd()">${t('exportMd')}</button>
-    <button class="btn ghost" onclick="lkExportSrt()">${t('exportSrt')}</button>
-    <button class="btn ghost" onclick="lkExportDoc()">${t('exportDoc')}</button>
-    ${isLead() ? `<button class="btn ghost" onclick="lkCreateTasks()">${t('createTasks')}</button><button class="btn ghost" onclick="lkSaveToMeeting()">${t('saveToMeeting')}</button>` : ''}
-  </div>
-  <pre class="report lk-notes" id="lk-notes">${esc(LK.notes || '')}</pre>
+  <details style="margin-top:12px"><summary class="small">${t('lkAdvanced')}</summary>
+    <div class="form-grid" style="margin-top:10px">
+      <div><label>${t('lkRoom')}</label><input id="lk-room" value="${esc(LK.roomName)}" onchange="LK.roomName=lkRoomName(this.value);localStorage.setItem('aplc_livekit_room',LK.roomName);lkRender()"></div>
+      <div><label>${t('lkParticipant')}</label><div class="vt-box">${esc((me() && me().name) || '—')}</div></div>
+      <div><label>${t('lkConnection')}</label><div class="vt-box" id="lk-conn">${LK.connected ? t('lkConnected') : (LK.connecting ? t('lkConnecting') : t('lkDisconnected'))}</div></div>
+      <div><label>${t('lkVoice')}</label><select id="lk-voice" onchange="LK.voiceName=this.value">${lkVoiceOptions()}</select></div>
+    </div>
+    <label>${t('lkManual')}</label>
+    <div class="row"><input id="lk-manual" placeholder="${t('lkManualPlaceholder')}" style="flex:1"><button class="btn ghost" onclick="lkManual()">${t('lkTranslateSend')}</button><button class="btn ghost" onclick="LK.log=[];lkRender()">${t('lkClearLog')}</button></div>
+    <h3>${t('cicadaTitle')}</h3><p class="small">${t('cicadaIntro')}</p>
+    <label>${t('glossaryTitle')}</label><div class="small">${t('glossaryHint')}</div>
+    <textarea id="lk-wordlist" rows="3" placeholder="${t('glossaryPlaceholder')}">${esc(LK.wordList)}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn ghost" onclick="lkSaveWordList()">${t('saveGlossary')}</button></div>
+    <label>${t('selectMeeting')}</label><select id="lk-meeting-select"><option value="">—</option>${(D.meetings||[]).map(m => `<option value="${m.id}">${esc(m.title)}</option>`).join('')}</select>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" onclick="lkGenerateNotes()">${t('genNotes')}</button>
+      <button class="btn ghost" onclick="lkCopyNotes()">${t('copyNotes')}</button>
+      <button class="btn ghost" onclick="lkExportMd()">${t('exportMd')}</button>
+      <button class="btn ghost" onclick="lkExportSrt()">${t('exportSrt')}</button>
+      <button class="btn ghost" onclick="lkExportDoc()">${t('exportDoc')}</button>
+      ${isLead() ? `<button class="btn ghost" onclick="lkCreateTasks()">${t('createTasks')}</button><button class="btn ghost" onclick="lkSaveToMeeting()">${t('saveToMeeting')}</button>` : ''}
+    </div>
+    <pre class="report lk-notes" id="lk-notes">${esc(LK.notes || '')}</pre>
+  </details>
   </div>`;
 }
 if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged = () => { const sel = $('#lk-voice'); if(sel) sel.innerHTML = lkVoiceOptions(); }; }
 function vMeetings(){
-  return lkCard() + `<div class="card"><h3>${t('cityClocks')}</h3><div class="clocks" style="color:var(--text)">
+  return lkCard() + `<details class="card"><summary>${t('lkMoreTools')}</summary><div><h3>${t('cityClocks')}</h3><div class="clocks" style="color:var(--text)">
     <div><div class="c">Cairo</div><div class="t" data-clock="Africa/Cairo">--:--:--</div></div>
     <div><div class="c">Manila</div><div class="t" data-clock="Asia/Manila">--:--:--</div></div>
     <div><div class="c">Dubai</div><div class="t" data-clock="Asia/Dubai">--:--:--</div></div></div>
@@ -1061,7 +1087,7 @@ function vMeetings(){
   </div>`).join('') || '<div class="small">' + t('noMeetings') + '</div>'}
   ${isLead() ? `<h3>${t('newMeeting')}</h3><div class="form-grid"><div><label>${t('title')}</label><input id="mt-title"></div><div><label>${t('notes')}</label><input id="mt-notes"></div></div>
   <div class="row" style="margin-top:10px"><button class="btn" onclick="act('save_meeting',{title:$('#mt-title').value,notes:$('#mt-notes').value})">${t('add')}</button></div>` : ''}
-  </div>`;
+  </div></details>`;
 }
 /* ---------------- Reports ---------------- */
 function reportText(kind){
