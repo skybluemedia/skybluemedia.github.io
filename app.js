@@ -397,6 +397,7 @@ function shotCard(s, inReview){
       ${idx < STAGES.length-1 ? `<button class="btn ghost" onclick="act('move_shot',{id:'${s.id}',stage:'${STAGES[idx+1]}'})">▶</button>` : ''}
     </div>` : ''}
     ${s.stage === 'sent_dubai' && isCreative() ? `<div class="row" style="margin-top:8px"><button class="btn" onclick="act('approve_final',{id:'${s.id}'})">${t('approveFinal')}</button><button class="btn ghost" onclick="act('request_changes',{id:'${s.id}'})">${t('requestChanges')}</button></div>` : ''}
+    ${isLead() ? `<div class="row" style="margin-top:8px"><button class="btn ghost" onclick="act('delete_shot',{id:'${s.id}'})">${t('delete')}</button></div>` : ''}
     <details style="margin-top:8px"><summary class="small">${t('creditsNotesDrive')}</summary>
       <label>${t('creditsUsed')}</label><input id="cr-${s.id}" type="number" value="${s.credits_used||0}">
       <label>${t('notes')}</label><input id="nt-${s.id}" value="${esc(s.notes||'')}">
